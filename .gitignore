@@ -1,0 +1,12 @@
+node_modules/
+.env*
+.local/
+.DS_Store
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+.npmrc

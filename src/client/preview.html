@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Shared agent</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9f6;color:#192c28;font:16px/1.55 system-ui,sans-serif}
+header,main{width:min(900px,90%);margin:auto}
+header,.identity,.meta,button{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #dae1dc}
+.identity{font-weight:650;letter-spacing:-.03em}
+.mark{background:#154e3e;color:#a0f3b6;padding:6px;border-radius:9px}
+small,.meta,footer{color:#52645f;font-size:14px}
+main{padding:clamp(36px,7vw,76px) 0}
+.meta{flex-wrap:wrap}
+.meta span{border:1px solid #dae1dc;border-radius:20px;padding:3px 12px}
+#status{background:#ddf5e5;color:#145238;border-color:transparent}
+h1{font-size:clamp(28px,4vw,44px);font-weight:550;line-height:1.18;letter-spacing:-.045em;max-width:770px;margin:20px 0 28px;text-wrap:balance}
+button{background:#144d3d;color:white;border:none;border-radius:10px;padding:13px 20px;font:600 15px system-ui;cursor:pointer}
+button:hover{background:#21604e}
+button:focus-visible,summary:focus-visible{outline:3px solid #5686cd;outline-offset:3px}
+h2{font-weight:580;letter-spacing:-.025em;font-size:21px;margin:48px 0 14px}
+section{background:white;border:1px solid #dbe2db;border-radius:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+article{padding:22px}
+article+article{background:#eff5ef;border-left:1px solid #dbe2db}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#45635a;margin:0 0 16px}
+pre{font:14px/1.7 ui-monospace,monospace;margin:0;white-space:pre-wrap}
+main{overflow-wrap:anywhere}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:550;padding:10px 0}
+footer{padding:20px 0}
+@media(max-width:620px){section{grid-template-columns:100%}article+article{border-left:none;border-top:1px solid #dbe2db}}
+</style>
+<header>
+  <div class="identity">
+    <svg class="mark" width="33" height="33" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 16V8h8M13 16h8V8M6 18 18 6"/></svg>
+    Shared agent
+  </div>
+  <small>Read-only preview</small>
+</header>
+<main>
+  <p id="notice" role="status">Loading agent…</p>
+  <div id="preview" hidden>
+    <div class="meta"><strong id="owner"></strong><span id="version"></span><span id="visibility"></span><span id="status"></span></div>
+    <h1 id="description"></h1>
+    <button type="button" id="copy">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg>
+      <span id="label" aria-live="polite">Copy link</span>
+    </button>
+    <h2>Saved example</h2>
+    <section>
+      <article><h3>Input</h3><pre id="example"></pre></article>
+      <article><h3>Output</h3><pre id="sample_result"></pre></article>
+    </section>
+    <details>
+      <summary>View JSON schemas</summary>
+      <section>
+        <article><h3>Input schema</h3><pre id="input_schema"></pre></article>
+        <article><h3>Output schema</h3><pre id="output_schema"></pre></article>
+      </section>
+    </details>
+    <footer>Anyone with this link can preview the agent. Give the link and fresh input to a connected assistant to run it.</footer>
+  </div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const url = location.origin + location.pathname;
+async function preview() {
+  const response = await fetch('/v1/resolve', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url}),
+    credentials:'omit', redirect:'error'
+  });
+  if (!response.ok) throw new Error();
+  const agent = await response.json();
+  el('owner').textContent = '@' + agent.owner;
+  el('version').textContent = 'v' + agent.version;
+  for (const key of ['description','visibility','status']) el(key).textContent = agent[key];
+  for (const key of ['example','sample_result','input_schema','output_schema'])
+    el(key).textContent = JSON.stringify(agent[key],null,2);
+  el('notice').hidden = true;
+  el('preview').hidden = false;
+}
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(url);
+    el('label').textContent = 'Link copied';
+  } catch {
+    el('label').textContent = 'Copy the link from your address bar';
+  }
+};
+preview().catch(() => {
+  el('notice').textContent = 'This preview is unavailable. Check the link or ask the publisher for a new one.';
+});
+</script>
+</html>

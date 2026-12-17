@@ -1,0 +1,24 @@
+{
+  "name": "agent-platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node scripts/relay.js",
+    "demo": "node scripts/handoff.js",
+    "acceptance": "node scripts/acceptance.js",
+    "test": "node --test tests/*.test.js tests/runtime/*.test.js tests/client/*.test.js tests/pilot/*.test.js && npm run acceptance && npm run demo",
+    "fixture": "node scripts/start.js",
+    "live": "node scripts/live.js",
+    "pilot": "node scripts/pilot.js",
+    "pilot:public": "node scripts/pilot.js --public",
+    "share": "node scripts/share.js",
+    "backup": "node scripts/backup.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

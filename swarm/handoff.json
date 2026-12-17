@@ -1,0 +1,115 @@
+{
+  "deploy": {
+    "slug": "release-notes",
+    "description": "Turn change descriptions into one short release summary.",
+    "instructions": "Summarize only the supplied changes in one sentence. Do not invent benefits.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "changes": [
+        "Added CSV export",
+        "Fixed duplicate rows"
+      ]
+    },
+    "visibility": "unlisted",
+    "request_id": "deploy-017"
+  },
+  "deployed": {
+    "url": "https://agents.example/s/6pQx9dG41hJ7mK2vW8aT3R",
+    "version": 1,
+    "visibility": "unlisted",
+    "access": "Anyone with this link can preview. Sign in to run.",
+    "sample_result": {
+      "summary": "This release adds CSV export and fixes duplicate rows."
+    },
+    "status": "ready"
+  },
+  "inspected": {
+    "description": "Turn change descriptions into one short release summary.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "changes": [
+        "Added CSV export",
+        "Fixed duplicate rows"
+      ]
+    },
+    "visibility": "unlisted",
+    "url": "https://agents.example/s/6pQx9dG41hJ7mK2vW8aT3R",
+    "version": 1,
+    "sample_result": {
+      "summary": "This release adds CSV export and fixes duplicate rows."
+    },
+    "status": "ready",
+    "owner": "maya"
+  },
+  "run": {
+    "url": "https://agents.example/s/6pQx9dG41hJ7mK2vW8aT3R",
+    "version": 1,
+    "input": {
+      "changes": [
+        "Added dark mode",
+        "Improved keyboard navigation"
+      ]
+    },
+    "request_id": "sam-042"
+  },
+  "result": {
+    "run_id": "run_042",
+    "version": 1,
+    "status": "succeeded",
+    "output": {
+      "summary": "This release adds dark mode and improves keyboard navigation."
+    }
+  }
+}
