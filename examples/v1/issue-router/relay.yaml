@@ -1,0 +1,21 @@
+format: 1
+name: issue-router
+version: 1.0.0
+description: Route a support issue using the bundled routing rules.
+runtime: python
+entrypoint: main.py
+files: [main.py, routing.py]
+timeoutMs: 15000
+input:
+  type: object
+  additionalProperties: false
+  required: [issue]
+  properties:
+    issue: {type: string, minLength: 1}
+output:
+  type: object
+  additionalProperties: false
+  required: [team]
+  properties:
+    team: {type: string, enum: [Billing, Account, Support]}
+example: {issue: I was charged twice.}

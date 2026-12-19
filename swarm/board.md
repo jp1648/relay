@@ -39,3 +39,13 @@ Two local SDK clients under separate test roles and a browser on the same Mac. N
 ## Full-text search
 
 SQLite FTS5 covers metadata only. Dashboard tabs, GET /v1/agents, POST /v1/search and the pilot MCP search_agents tool share the same visibility checks. All 42 tests passed with APPLE_LIVE=1. Local browser registration, publishing, owner and public search, and a backfill on copies of both databases were exercised. No existing agent was promoted.
+
+## Relay Runtime 1.0
+
+The [runtime guide](../docs/runtime.md) covers local and publisher-hosted delivery. The three worker lanes implemented signed packaging, Docker isolation and the authenticated execution service. The lead integrated CLI, schemas, MCP, TLS, installation and release checks. This release is independent of the browser pilot.
+
+Run `RELAY_DOCKER=1 npm run test:v1` with both pinned images to exercise the complete runtime suite. Tests cover signature mismatch, archive boundaries, Docker constraints, cancellation, process limits, retries, local CLI, authenticated remote MCP and TLS through a separate process on loopback. No public endpoint, paid provider or external VM is needed for this check. Treat a real off-machine deployment and independent buyer trial as separate release evidence.
+
+## Relay Runtime 1.1
+
+The [tool gateway](../docs/gateway.md) adds signed permission requests, host grants tied to the package digest, and one-at-a-time SDK calls in Python and Node. The operator chooses the file, HTTPS endpoint or model instructions. The test suite covers refused grants, call budgets, policy changes, error privacy, live containers and authenticated replay on loopback. Off-machine hosting remains a separate check.

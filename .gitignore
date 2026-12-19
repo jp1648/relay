@@ -10,3 +10,11 @@ node_modules/
 *.pem
 *.key
 .npmrc
+*.relay
+*.token
+*.p8
+.relay/
+*.tgz
+*.policy.json
+__pycache__/
+*.pyc

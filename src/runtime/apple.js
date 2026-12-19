@@ -16,10 +16,10 @@ function failure(message, path) {
 }
 
 // Keep prompts off the command line and credentials out of child environments.
-function invoke(file, args, timeout, stdin = '') {
+function invoke(file, args, timeout, stdin = '', signal) {
   return new Promise((resolve, reject) => {
     const child = execFile(file, args, {
-      timeout, killSignal: 'SIGKILL', maxBuffer: 65536,
+      signal, timeout, killSignal: 'SIGKILL', maxBuffer: 65536,
       env: { HOME: process.env.HOME, PATH: '/usr/bin:/bin', TMPDIR: process.env.TMPDIR }
     }, (error, stdout) => error ? reject(error) : resolve(stdout))
     // The child may exit before consuming stdin if the device model is unavailable.
@@ -41,7 +41,7 @@ async function compile() {
   }
 }
 
-export async function appleExecute({ instructions, input, output_schema }) {
+export async function appleExecute({ instructions, input, output_schema }, {signal}={}) {
   const prompt = JSON.stringify(input)
   if (!instructions?.trim() || Buffer.byteLength(instructions) > 4096)
     throw failure('Supply up to 4096 bytes of instructions.', '/instructions')
@@ -55,7 +55,7 @@ export async function appleExecute({ instructions, input, output_schema }) {
 
   await (compiling ??= compile())
   try {
-    const stdout = await invoke(binary, [], 30000, request)
+    const stdout = await invoke(binary, [], 30000, request, signal)
     return JSON.parse(stdout)
   } catch (error) {
     if (error.killed) throw failure('Local model exceeded its 30 second deadline.')

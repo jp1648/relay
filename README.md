@@ -2,6 +2,10 @@
 
 Deploy an AI agent, share its URL and run it from another assistant. Relay provides a browser workspace, a REST API and four MCP tools for deployment, full-text search, inspection and execution.
 
+## Package existing agents
+
+[Relay Runtime v1.1](docs/runtime.md) packages Python and Node projects as signed artifacts. Buyers can run a reviewed package in local Docker or call a publisher-hosted instance over HTTPS without receiving the code. The [tool gateway](docs/gateway.md) lets operators approve named file reads, HTTPS requests and on-device model calls for each signed version. Start with `npm ci`, then `npm run relay -- help`. The runtime is a separate CLI and MCP service. The browser pilot below continues to run instruction-based agents.
+
 ## Try it locally
 
 Use Node.js 24 or 26. The offline demo simulates execution with synthetic inputs and requires no model or API key.

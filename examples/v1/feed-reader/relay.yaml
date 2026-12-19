@@ -1,0 +1,20 @@
+format: 1
+name: feed-reader
+version: 1.1.0
+description: Count items in an operator-approved feed.
+runtime: node
+entrypoint: main.mjs
+files: [main.mjs, relay.mjs]
+timeoutMs: 30000
+permissions:
+  - name: feed.read
+    reason: Count items in the approved feed.
+    maxCalls: 1
+input: {type: object, additionalProperties: false, properties: {}}
+output:
+  type: object
+  additionalProperties: false
+  required: [count]
+  properties:
+    count: {type: integer, minimum: 0}
+example: {}
